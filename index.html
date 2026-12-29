@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Draljovica" />
+  <title>DRALJOVICA €</title>
+  <style>
+    :root {
+      --bg-black: #030806;
+      --bg-green-dark: #071a12;
+      --green-deep: #0b2e20;
+      --green-mid: #145c3f;
+      --green-bright: #22c55e;
+      --green-glow: #34d399;
+      --mint: #a7f3d0;
+      --gold-1: #fff6c2;
+      --gold-2: #f5c542;
+      --gold-3: #a8740a;
+      --text-main: #ecfdf5;
+      --text-dim: #8fb8a5;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, #0c3323 0%, #04100b 45%, #000000 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px;
+      padding-top: max(14px, env(safe-area-inset-top));
+      padding-bottom: max(20px, env(safe-area-inset-bottom));
+    }
+
+    .app {
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    /* Merknaam */
+    .brand-wrap {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 48%, var(--gold-3) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 10px rgba(245, 197, 66, 0.3));
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    /* Bovenbalk met schakelaars */
+    .controls {
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .pill-select {
+      appearance: none;
+      -webkit-appearance: none;
+      flex: 1;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 12px;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 10px 28px 10px 12px;
+      background:
+        linear-gradient(145deg, rgba(13, 48, 33, 0.85), rgba(5, 18, 12, 0.95));
+      color: var(--mint);
+      box-shadow: inset 0 0 10px rgba(34, 197, 94, 0.12);
+      background-image:
+        linear-gradient(45deg, transparent 50%, var(--green-glow) 50%),
+        linear-gradient(135deg, var(--green-glow) 50%, transparent 50%),
+        linear-gradient(145deg, rgba(13, 48, 33, 0.85), rgba(5, 18, 12, 0.95));
+      background-position:
+        calc(100% - 16px) 50%,
+        calc(100% - 11px) 50%,
+        0 0;
+      background-size: 5px 5px, 5px 5px, 100% 100%;
+      background-repeat: no-repeat;
+    }
+
+    /* Bankautomaat module */
+    .atm-box {
+      position: relative;
+      border-radius: 20px;
+      padding: 14px 16px 16px;
+      margin-bottom: 12px;
+      background:
+        linear-gradient(160deg, #0d291e 0%, #06130d 60%, #020705 100%);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.7),
+        0 0 20px rgba(16, 185, 129, 0.15),
+        inset 0 1px 0 rgba(167, 243, 208, 0.15);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .atm-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--green-glow);
+    }
+
+    .atm-led {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green-bright);
+      box-shadow: 0 0 10px var(--green-bright);
+      animation: pulseLed 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulseLed {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .atm-screen {
+      background: #020a06;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: right;
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--mint);
+      text-shadow: 0 0 14px rgba(52, 211, 153, 0.55);
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: inset 0 0 18px rgba(16, 185, 129, 0.2);
+    }
+
+    .atm-currency-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--green-bright);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    #display {
+      line-height: 1.1;
+      word-break: break-all;
+    }
+
+    /* Geldsleuf */
+    .atm-slot-area {
+      position: relative;
+      height: 54px;
+      margin-top: 10px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .atm-slot {
+      width: 82%;
+      height: 12px;
+      border-radius: 8px;
+      background: #000000;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      box-shadow:
+        inset 0 3px 6px rgba(0,0,0,0.9),
+        0 0 12px rgba(34, 197, 94, 0.35);
+      position: relative;
+      z-index: 1;
+    }
+
+    .atm-hint {
+      position: absolute;
+      bottom: 16px;
+      font-size: 10px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: rgba(167, 243, 208, 0.55);
+      pointer-events: none;
+    }
+
+    /* Briefjes die uit de automaat komen */
+    .bills-container {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140px;
+      height: 50px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .bill {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 74px;
+      height: 36px;
+      margin-left: -37px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      opacity: 0;
+      transform: translateY(18px) scale(0.7);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .bill.eur {
+      background: linear-gradient(135deg, #0f5132 0%, #198754 55%, #34d399 100%);
+      color: #04120c;
+    }
+
+    .bill.rsd {
+      background: linear-gradient(135deg, #b45309 0%, #f59e0b 55%, #fde68a 100%);
+      color: #291503;
+    }
+
+    .atm-box.dispensing .bill:nth-child(1) {
+      animation: dispense1 1.15s cubic-bezier(.2,.8,.2,1) forwards;
+    }
+    .atm-box.dispensing .bill:nth-child(2) {
+      animation: dispense2 1.25s cubic-bezier(.2,.8,.2,1) 0.08s forwards;
+    }
+    .atm-box.dispensing .bill:nth-child(3) {
+      animation: dispense3 1.35s cubic-bezier(.2,.8,.2,1) 0.16s forwards;
+    }
+
+    @keyframes dispense1 {
+      0%   { opacity: 0; transform: translate(0, 14px) rotate(0deg) scale(0.7); }
+      25%  { opacity: 1; transform: translate(-10px, -18px) rotate(-8deg) scale(1); }
+      70%  { opacity: 1; transform: translate(-34px, -34px) rotate(-16deg) scale(1.03); }
+      100% { opacity: 0; transform: translate(-56px, -46px) rotate(-24deg) scale(0.95); }
+    }
+
+    @keyframes dispense2 {
+      0%   { opacity: 0; transform: translate(0, 14px) rotate(0deg) scale(0.7); }
+      25%  { opacity: 1; transform: translate(0, -24px) rotate(2deg) scale(1.04); }
+      70%  { opacity: 1; transform: translate(4px, -42px) rotate(5deg) scale(1.05); }
+      100% { opacity: 0; transform: translate(8px, -56px) rotate(8deg) scale(0.95); }
+    }
+
+    @keyframes dispense3 {
+      0%   { opacity: 0; transform: translate(0, 14px) rotate(0deg) scale(0.7); }
+      25%  { opacity: 1; transform: translate(10px, -18px) rotate(8deg) scale(1); }
+      70%  { opacity: 1; transform: translate(34px, -34px) rotate(16deg) scale(1.03); }
+      100% { opacity: 0; transform: translate(56px, -46px) rotate(24deg) scale(0.95); }
+    }
+
+    /* Rekenmachine toetsen */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .grid button {
+      height: 60px;
+      font-size: 22px;
+      font-weight: 700;
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      border-radius: 14px;
+      background: linear-gradient(160deg, #0b2017 0%, #05100b 100%);
+      color: var(--mint);
+      box-shadow:
+        inset 0 1px 0 rgba(167, 243, 208, 0.12),
+        0 4px 10px rgba(0,0,0,0.45);
+      transition: transform 0.06s ease, filter 0.1s ease;
+      cursor: pointer;
+    }
+
+    .grid button:active {
+      transform: scale(0.95);
+      filter: brightness(1.3);
+    }
+
+    .grid button.op {
+      background: linear-gradient(160deg, #166534 0%, #0b3b22 100%);
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #ecfdf5;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.28);
+    }
+
+    .grid button.func {
+      background: linear-gradient(160deg, #13261e 0%, #09140f 100%);
+      border-color: rgba(167, 243, 208, 0.25);
+      color: #b7e4cf;
+    }
+
+    .grid button.eq {
+      background: linear-gradient(160deg, #22c55e 0%, #15803d 100%);
+      border-color: #86efac;
+      color: #021007;
+      font-weight: 900;
+      box-shadow: 0 0 16px rgba(34, 197, 94, 0.55);
+    }
+
+    /* Geschiedenis */
+    .history {
+      margin-top: 14px;
+      background: linear-gradient(160deg, #091c14 0%, #030a07 100%);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    .history h2 {
+      font-size: 13px;
+      margin: 0 0 8px;
+      color: var(--green-glow);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .history-item {
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(52, 211, 153, 0.12);
+      font-size: 14px;
+      color: #d1fae5;
+    }
+
+    .history-item:last-child { border-bottom: none; }
+    .empty { color: var(--text-dim); font-size: 14px; margin: 0; }
+
+    .clear-history {
+      margin-top: 10px;
+      background: rgba(20, 83, 45, 0.35);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #bbf7d0;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="brand-wrap">
+      <div class="brand">Draljovica <span id="brandSymbol">€</span></div>
+      <div class="brand-sub">Elite Bank &amp; Calculator</div>
+    </div>
+
+    <div class="controls">
+      <select id="language" class="pill-select" aria-label="Taal">
+        <option value="nl">Nederlands</option>
+        <option value="en">English</option>
+      </select>
+
+      <select id="currency" class="pill-select" aria-label="Valuta">
+        <option value="EUR">Euro (€)</option>
+        <option value="RSD">Servische Dinar (RSD)</option>
+      </select>
+    </div>
+
+    <!-- Bankautomaat -->
+    <div class="atm-box" id="atmBox" title="Tik om geld te laten uitbetalen">
+      <div class="atm-header">
+        <span id="atmTitle">DRALJOVICA BANK</span>
+        <span class="atm-led"></span>
+      </div>
+
+      <div class="atm-screen">
+        <div class="atm-currency-tag" id="currencyTag">VALUTA: EUR (€)</div>
+        <div id="display">0</div>
+      </div>
+
+      <div class="atm-slot-area">
+        <span class="atm-hint" id="atmHint">Tik op = of op de automaat</span>
+        <div class="bills-container">
+          <div class="bill eur" id="bill1">100 €</div>
+          <div class="bill eur" id="bill2">50 €</div>
+          <div class="bill eur" id="bill3">20 €</div>
+        </div>
+        <div class="atm-slot"></div>
+      </div>
+    </div>
+
+    <!-- Toetsen -->
+    <div class="grid">
+      <button class="func" data-key="C">C</button>
+      <button class="func" data-key="⌫">⌫</button>
+      <button class="op" data-key="÷">÷</button>
+      <button class="op" data-key="×">×</button>
+
+      <button data-key="7">7</button>
+      <button data-key="8">8</button>
+      <button data-key="9">9</button>
+      <button class="op" data-key="-">-</button>
+
+      <button data-key="4">4</button>
+      <button data-key="5">5</button>
+      <button data-key="6">6</button>
+      <button class="op" data-key="+">+</button>
+
+      <button data-key="1">1</button>
+      <button data-key="2">2</button>
+      <button data-key="3">3</button>
+      <button class="eq" data-key="=">=</button>
+
+      <button data-key="0">0</button>
+      <button data-key=".">.</button>
+      <button data-key="" disabled></button>
+      <button data-key="" disabled></button>
+    </div>
+
+    <!-- Geschiedenis -->
+    <div class="history">
+      <h2 id="historyTitle">Geschiedenis</h2>
+      <div id="historyList"></div>
+      <button class="clear-history" id="clearHistory">Wis geschiedenis</button>
+    </div>
+  </div>
+
+  <script>
+    const RATE_EUR_TO_RSD = 117.5; // 1 EUR ≈ 117,5 RSD
+
+    const translations = {
+      nl: {
+        history: "Geschiedenis",
+        clearHistory: "Wis geschiedenis",
+        noHistory: "Nog geen berekeningen",
+        atmTitle: "DRALJOVICA BANK",
+        atmHint: "Tik op = of op de automaat",
+        currencyEUR: "VALUTA: EURO (€)",
+        currencyRSD: "VALUTA: SERVISCHE DINAR (дин.)"
+      },
+      en: {
+        history: "History",
+        clearHistory: "Clear history",
+        noHistory: "No history yet",
+        atmTitle: "DRALJOVICA BANK",
+        atmHint: "Tap = or tap the ATM",
+        currencyEUR: "CURRENCY: EURO (€)",
+        currencyRSD: "CURRENCY: SERBIAN DINAR (дин.)"
+      }
+    };
+
+    let lang = localStorage.getItem("draljovica_lang") || "nl";
+    let currency = localStorage.getItem("draljovica_currency") || "EUR";
+    let current = "0";
+    let previous = null;
+    let operation = null;
+    let resetNext = false;
+    let history = JSON.parse(localStorage.getItem("draljovica_history") || "[]");
+
+    const display = document.getElementById("display");
+    const language = document.getElementById("language");
+    const currencySelect = document.getElementById("currency");
+    const brandSymbol = document.getElementById("brandSymbol");
+    const currencyTag = document.getElementById("currencyTag");
+    const atmTitle = document.getElementById("atmTitle");
+    const atmHint = document.getElementById("atmHint");
+    const atmBox = document.getElementById("atmBox");
+    const historyTitle = document.getElementById("historyTitle");
+    const historyList = document.getElementById("historyList");
+    const clearHistoryBtn = document.getElementById("clearHistory");
+
+    language.value = lang;
+    currencySelect.value = currency;
+
+    function t(key) {
+      return translations[lang][key];
+    }
+
+    function symbol() {
+      return currency === "EUR" ? "€" : "дин.";
+    }
+
+    function formatNumber(value) {
+      if (!isFinite(value)) return "Error";
+
+      if (currency === "RSD") {
+        // Dinar afronden op 2 decimalen, maar zonder overbodige nullen
+        return String(Number(value.toFixed(2)));
+      }
+
+      if (Number.isInteger(value)) return String(value);
+      return String(Number(value.toFixed(6)));
+    }
+
+    function updateCurrencyUI() {
+      const isEUR = currency === "EUR";
+
+      brandSymbol.textContent = isEUR ? "€" : "дин.";
+      currencyTag.textContent = isEUR ? t("currencyEUR") : t("currencyRSD");
+
+      // Pas briefjes aan op valuta
+      document.getElementById("bill1").className = "bill " + (isEUR ? "eur" : "rsd");
+      document.getElementById("bill2").className = "bill " + (isEUR ? "eur" : "rsd");
+      document.getElementById("bill3").className = "bill " + (isEUR ? "eur" : "rsd");
+
+      document.getElementById("bill1").textContent = isEUR ? "50 €" : "2000 дин";
+      document.getElementById("bill2").textContent = isEUR ? "100 €" : "5000 дин";
+      document.getElementById("bill3").textContent = isEUR ? "20 €" : "1000 дин";
+    }
+
+    function updateTexts() {
+      atmTitle.textContent = t("atmTitle");
+      atmHint.textContent = t("atmHint");
+      historyTitle.textContent = t("history");
+      clearHistoryBtn.textContent = t("clearHistory");
+      updateCurrencyUI();
+      renderHistory();
+    }
+
+    function updateDisplay() {
+      display.textContent = current;
+    }
+
+    function calculate(a, b, op) {
+      if (op === "+") return a + b;
+      if (op === "-") return a - b;
+      if (op === "×") return a * b;
+      if (op === "÷") return b === 0 ? NaN : a / b;
+      return b;
+    }
+
+    function dispenseMoney() {
+      atmBox.classList.remove("dispensing");
+      // Forceer herstart van animatie
+      void atmBox.offsetWidth;
+      atmBox.classList.add("dispensing");
+    }
+
+    function pressDigit(d) {
+      if (resetNext) {
+        current = d;
+        resetNext = false;
+      } else {
+        current = current === "0" ? d : current + d;
+      }
+      updateDisplay();
+    }
+
+    function pressDecimal() {
+      if (resetNext) {
+        current = "0.";
+        resetNext = false;
+      } else if (!current.includes(".")) {
+        current += ".";
+      }
+      updateDisplay();
+    }
+
+    function pressOperation(op) {
+      const value = parseFloat(current);
+
+      if (operation !== null && previous !== null) {
+        const result = calculate(previous, value, operation);
+        if (Number.isNaN(result)) {
+          current = "Error";
+          previous = null;
+          operation = null;
+          resetNext = true;
+          updateDisplay();
+          return;
+        }
+        current = formatNumber(result);
+        previous = result;
+      } else {
+        previous = value;
+      }
+
+      operation = op;
+      resetNext = true;
+      updateDisplay();
+    }
+
+    function pressEquals() {
+      if (operation === null || previous === null) {
+        dispenseMoney();
+        return;
+      }
+
+      const value = parseFloat(current);
+      const result = calculate(previous, value, operation);
+
+      if (Number.isNaN(result)) {
+        current = "Error";
+        previous = null;
+        operation = null;
+        resetNext = true;
+        updateDisplay();
+        return;
+      }
+
+      const sym = symbol();
+      const text = `${formatNumber(previous)} ${operation} ${formatNumber(value)} = ${formatNumber(result)} ${sym}`;
+      history.unshift(text);
+      if (history.length > 50) history = history.slice(0, 50);
+      localStorage.setItem("draljovica_history", JSON.stringify(history));
+
+      current = formatNumber(result);
+      previous = null;
+      operation = null;
+      resetNext = true;
+
+      updateDisplay();
+      renderHistory();
+      dispenseMoney();
+    }
+
+    function backspace() {
+      if (resetNext) return;
+      current = current.length > 1 ? current.slice(0, -1) : "0";
+      updateDisplay();
+    }
+
+    function clearAll() {
+      current = "0";
+      previous = null;
+      operation = null;
+      resetNext = false;
+      updateDisplay();
+    }
+
+    function renderHistory() {
+      historyList.innerHTML = "";
+
+      if (history.length === 0) {
+        const p = document.createElement("p");
+        p.className = "empty";
+        p.textContent = t("noHistory");
+        historyList.appendChild(p);
+        return;
+      }
+
+      history.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "history-item";
+        div.textContent = item;
+        historyList.appendChild(div);
+      });
+    }
+
+    // Valuta wisselen met automatische omrekening
+    function switchCurrency(newCurrency) {
+      if (newCurrency === currency) return;
+
+      const num = parseFloat(current);
+      const prevNum = previous;
+
+      if (!Number.isNaN(num) && current !== "Error") {
+        if (currency === "EUR" && newCurrency === "RSD") {
+          current = formatNumber(num * RATE_EUR_TO_RSD);
+          if (prevNum !== null) previous = prevNum * RATE_EUR_TO_RSD;
+        } else if (currency === "RSD" && newCurrency === "EUR") {
+          current = formatNumber(num / RATE_EUR_TO_RSD);
+          if (prevNum !== null) previous = prevNum / RATE_EUR_TO_RSD;
+        }
+      }
+
+      currency = newCurrency;
+      localStorage.setItem("draljovica_currency", currency);
+      currencySelect.value = currency;
+
+      updateCurrencyUI();
+      updateDisplay();
+    }
+
+    // Knoppen
+    document.querySelectorAll("button[data-key]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.key;
+        if (!key) return;
+
+        if (/^[0-9]$/.test(key)) pressDigit(key);
+        else if (key === ".") pressDecimal();
+        else if (["+", "-", "×", "÷"].includes(key)) pressOperation(key);
+        else if (key === "=") pressEquals();
+        else if (key === "C") clearAll();
+        else if (key === "⌫") backspace();
+      });
+    });
+
+    // Tik op automaat = geld uitbetalen
+    atmBox.addEventListener("click", dispenseMoney);
+
+    language.addEventListener("change", () => {
+      lang = language.value;
+      localStorage.setItem("draljovica_lang", lang);
+      updateTexts();
+    });
+
+    currencySelect.addEventListener("change", () => {
+      switchCurrency(currencySelect.value);
+    });
+
+    clearHistoryBtn.addEventListener("click", () => {
+      history = [];
+      localStorage.removeItem("draljovica_history");
+      renderHistory();
+    });
+
+    updateTexts();
+    updateDisplay();
+    renderHistory();
+  </script>
+</body>
+</html>
